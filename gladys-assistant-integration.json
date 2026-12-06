@@ -8,8 +8,8 @@
     "de": "Steuern Sie Ihre Smarter iKettle Wasserkocher im lokalen Netzwerk",
     "es": "Controle sus hervidores Smarter iKettle desde su red local"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-smarter-ikettle:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-smarter-ikettle:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-smarter-ikettle/main/cover.png",
   "categories": ["appliances"],
