@@ -1,33 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeConfig, DEFAULT_CONFIG } from '../src/config.js';
+import { DEFAULT_CONFIG, normalizeConfig, parseHosts } from '../src/config.js';
 
-test('normalizeConfig returns the defaults when called with no argument', () => {
-  assert.deepEqual(normalizeConfig(), DEFAULT_CONFIG);
+test('normalizeConfig returns the defaults and no kettle without argument', () => {
+  assert.deepEqual(normalizeConfig(), { ...DEFAULT_CONFIG, kettleHosts: [] });
 });
 
-test('normalizeConfig keeps user values over the defaults', () => {
-  const config = normalizeConfig({ latitude: 45.5, longitude: -73.6, unit: 'fahrenheit' });
-  assert.equal(config.latitude, 45.5);
-  assert.equal(config.longitude, -73.6);
-  assert.equal(config.unit, 'fahrenheit');
+test('parseHosts splits on commas, spaces and lines, and removes duplicates', () => {
+  assert.deepEqual(parseHosts('192.168.1.2, 192.168.1.3\n192.168.1.2;kettle.lan'), [
+    '192.168.1.2',
+    '192.168.1.3',
+    'kettle.lan',
+  ]);
+  assert.deepEqual(parseHosts(undefined), []);
 });
 
-test('normalizeConfig coerces numeric strings coming from a form', () => {
-  const config = normalizeConfig({ latitude: '48.8', longitude: '2.3', poll_frequency: '600' });
-  assert.equal(config.latitude, 48.8);
-  assert.equal(config.longitude, 2.3);
-  assert.equal(config.poll_frequency, 600);
-  assert.equal(typeof config.poll_frequency, 'number');
-});
-
-test('normalizeConfig falls back to the default for a missing numeric field', () => {
-  const config = normalizeConfig({ unit: 'celsius' });
-  assert.equal(config.poll_frequency, DEFAULT_CONFIG.poll_frequency);
-});
-
-test('GLADYS_PREFER_LOCAL defaults to true and only an explicit false disables it', () => {
-  assert.equal(normalizeConfig().GLADYS_PREFER_LOCAL, true);
-  assert.equal(normalizeConfig({ GLADYS_PREFER_LOCAL: true }).GLADYS_PREFER_LOCAL, true);
-  assert.equal(normalizeConfig({ GLADYS_PREFER_LOCAL: false }).GLADYS_PREFER_LOCAL, false);
+test('numbers coming from a form are coerced, out of range values fall back', () => {
+  const config = normalizeConfig({ target_temperature: '80', keep_warm_minutes: '10' });
+  assert.equal(config.target_temperature, 80);
+  assert.equal(config.keep_warm_minutes, 10);
+  const bad = normalizeConfig({ target_temperature: 500, keep_warm_minutes: -1 });
+  assert.equal(bad.target_temperature, DEFAULT_CONFIG.target_temperature);
+  assert.equal(bad.keep_warm_minutes, DEFAULT_CONFIG.keep_warm_minutes);
 });

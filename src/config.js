@@ -1,45 +1,59 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the `config_schema` of
+// the manifest. The SDK fetches it (`gladys.getConfig()`) and notifies every
+// change (`gladys.onConfigUpdated()`); this module gives it defaults and a
+// predictable shape, so the rest of the code never meets `undefined`.
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
+import { MAX_KEEP_WARM_MINUTES, MAX_TEMPERATURE, MIN_TEMPERATURE } from './kettle/protocol.js';
+
+// Defaults: they MUST stay consistent with the `default` values of the
+// manifest `config_schema`.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  // Addresses of the kettles ("192.168.1.20", comma or line separated).
+  hosts: '',
+  // Temperature the on/off switch heats to, in °C.
+  target_temperature: 100,
+  // Minutes the water is kept warm after the switch heated it (0 = off).
+  keep_warm_minutes: 0,
 };
 
+function boundedNumber(value, fallback, min, max) {
+  const number = Number(value);
+  return Number.isFinite(number) && number >= min && number <= max ? number : fallback;
+}
+
 /**
- * Merge the user config with the defaults.
+ * Split the `hosts` text into a list of unique, non-empty addresses.
+ */
+export function parseHosts(text) {
+  const hosts = String(text ?? '')
+    .split(/[\s,;]+/)
+    .filter(Boolean);
+  return [...new Set(hosts)];
+}
+
+/**
+ * Merge the user config with the defaults; `kettleHosts` is the parsed list.
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
-  return {
+  const config = {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    // Numbers may arrive as strings from a form.
+    target_temperature: boundedNumber(
+      raw.target_temperature,
+      DEFAULT_CONFIG.target_temperature,
+      MIN_TEMPERATURE,
+      MAX_TEMPERATURE,
+    ),
+    keep_warm_minutes: boundedNumber(
+      raw.keep_warm_minutes,
+      DEFAULT_CONFIG.keep_warm_minutes,
+      0,
+      MAX_KEEP_WARM_MINUTES,
+    ),
   };
+  return { ...config, kettleHosts: parseHosts(config.hosts) };
 }
