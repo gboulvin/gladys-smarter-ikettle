@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16324f"/>
+      <stop offset="1" stop-color="#0b1a2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- steam -->
+  <g fill="none" stroke="#8fd3ff" stroke-width="10" stroke-linecap="round" opacity="0.8">
+    <path d="M330 120 q-20 -25 0 -50 q20 -25 0 -50"/>
+    <path d="M400 110 q-20 -25 0 -50 q20 -25 0 -50"/>
+    <path d="M470 120 q-20 -25 0 -50 q20 -25 0 -50"/>
+  </g>
+  <!-- kettle body -->
+  <path d="M290 170 h220 l30 200 a20 20 0 0 1 -20 24 h-240 a20 20 0 0 1 -20 -24 z" fill="#e8f1f8"/>
+  <path d="M300 180 h200 l8 55 h-216 z" fill="#2aa7e0"/>
+  <rect x="270" y="394" width="260" height="22" rx="8" fill="#5b6f82"/>
+  <!-- lid and handle -->
+  <rect x="320" y="150" width="160" height="26" rx="12" fill="#c5d6e4"/>
+  <circle cx="400" cy="144" r="12" fill="#c5d6e4"/>
+  <path d="M530 200 q70 10 55 90 q-8 40 -45 50" fill="none" stroke="#e8f1f8" stroke-width="18" stroke-linecap="round"/>
+  <!-- spout -->
+  <path d="M290 200 l-50 -35 l-12 18 l62 52 z" fill="#e8f1f8"/>
+  <!-- temperature badge -->
+  <circle cx="400" cy="300" r="44" fill="#16324f"/>
+  <text x="400" y="310" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">100°</text>
+  <!-- title -->
+  <text x="400" y="480" font-family="Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#ffffff" text-anchor="middle">Smarter iKettle</text>
+  <text x="400" y="515" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#8fd3ff" text-anchor="middle">Local · Gladys Assistant</text>
+</svg>

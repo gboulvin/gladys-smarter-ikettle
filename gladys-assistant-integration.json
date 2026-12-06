@@ -3,147 +3,194 @@
   "type": "device",
   "name": "Smarter iKettle",
   "description": {
-    "en": "Bouilloires Smarter",
-    "fr": "Intégration Smarter iKettle pour Gladys Assistant.",
-    "de": "Smarter iKettle-Integration für Gladys Assistant.",
-    "es": "Integración de Smarter iKettle para Gladys Assistant."
+    "en": "Control your Smarter iKettle kettles over your local network",
+    "fr": "Pilotez vos bouilloires Smarter iKettle sur votre réseau local",
+    "de": "Steuern Sie Ihre Smarter iKettle Wasserkocher im lokalen Netzwerk",
+    "es": "Controle sus hervidores Smarter iKettle desde su red local"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-smarter-ikettle:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-smarter-ikettle/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the local IP address of each kettle (a fixed address is best). No account or cloud needed.",
+        "fr": "Saisissez l'adresse IP locale de chaque bouilloire (une adresse fixe est préférable). Aucun compte ni cloud.",
+        "de": "Geben Sie die lokale IP-Adresse jedes Wasserkochers ein (am besten fest). Kein Konto, keine Cloud.",
+        "es": "Introduzca la IP local de cada hervidor (mejor fija). Sin cuenta ni nube."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "hosts",
+      "type": "string",
+      "label": {
+        "en": "Kettle addresses",
+        "fr": "Adresses des bouilloires",
+        "de": "Adressen der Wasserkocher",
+        "es": "Direcciones de los hervidores"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP addresses, separated by commas. Port 2081 is used unless you write ip:port.",
+        "fr": "Adresses IP séparées par des virgules. Le port 2081 est utilisé sauf si vous écrivez ip:port.",
+        "de": "IP-Adressen, durch Kommas getrennt. Port 2081, außer Sie schreiben ip:port.",
+        "es": "Direcciones IP separadas por comas. Se usa el puerto 2081 salvo que escriba ip:puerto."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. 192.168.1.20",
+        "fr": "ex. 192.168.1.20",
+        "de": "z. B. 192.168.1.20",
+        "es": "p. ej. 192.168.1.20"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
+      "key": "target_temperature",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Target temperature (°C)",
+        "fr": "Température cible (°C)",
+        "de": "Zieltemperatur (°C)",
+        "es": "Temperatura objetivo (°C)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Temperature reached when you turn the kettle on from Gladys.",
+        "fr": "Température atteinte quand vous allumez la bouilloire depuis Gladys.",
+        "de": "Temperatur, die beim Einschalten über Gladys erreicht wird.",
+        "es": "Temperatura alcanzada al encender el hervidor desde Gladys."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 100,
+      "min": 20,
+      "max": 100
+    },
+    {
+      "key": "keep_warm_minutes",
+      "type": "number",
+      "label": {
+        "en": "Keep warm (minutes)",
+        "fr": "Maintien au chaud (minutes)",
+        "de": "Warmhalten (Minuten)",
+        "es": "Mantener caliente (minutos)"
+      },
+      "description": {
+        "en": "0 turns the keep-warm function off, 30 minutes at most.",
+        "fr": "0 désactive le maintien au chaud, 30 minutes au maximum.",
+        "de": "0 schaltet das Warmhalten aus, höchstens 30 Minuten.",
+        "es": "0 desactiva el mantenimiento del calor, máximo 30 minutos."
+      },
+      "required": false,
+      "default": 0,
+      "min": 0,
+      "max": 30
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "water_ready",
+      "label": {
+        "en": "Water ready",
+        "fr": "Eau prête",
+        "de": "Wasser fertig",
+        "es": "Agua lista"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A kettle finished heating its water.",
+        "fr": "Une bouilloire a fini de chauffer son eau.",
+        "de": "Ein Wasserkocher hat das Wasser fertig erhitzt.",
+        "es": "Un hervidor terminó de calentar el agua."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Kettle",
+            "fr": "Bouilloire",
+            "de": "Wasserkocher",
+            "es": "Hervidor"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Water temperature (°C)",
+            "fr": "Température de l'eau (°C)",
+            "de": "Wassertemperatur (°C)",
+            "es": "Temperatura del agua (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "kettle_unreachable",
+      "label": {
+        "en": "Kettle unreachable",
+        "fr": "Bouilloire injoignable",
+        "de": "Wasserkocher nicht erreichbar",
+        "es": "Hervidor inaccesible"
+      },
+      "description": {
+        "en": "A kettle no longer answers on the network.",
+        "fr": "Une bouilloire ne répond plus sur le réseau.",
+        "de": "Ein Wasserkocher antwortet nicht mehr im Netzwerk.",
+        "es": "Un hervidor ya no responde en la red."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Kettle",
+            "fr": "Bouilloire",
+            "de": "Wasserkocher",
+            "es": "Hervidor"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "boil_water",
+      "label": {
+        "en": "Heat the water",
+        "fr": "Chauffer l'eau",
+        "de": "Wasser erhitzen",
+        "es": "Calentar el agua"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Start a heating cycle on a kettle.",
+        "fr": "Lance un cycle de chauffe sur une bouilloire.",
+        "de": "Startet einen Heizvorgang am Wasserkocher.",
+        "es": "Inicia un ciclo de calentamiento en un hervidor."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,28 +198,115 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Kettle",
+            "fr": "Bouilloire",
+            "de": "Wasserkocher",
+            "es": "Hervidor"
+          },
+          "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          },
+          "required": false,
+          "default": 100,
+          "min": 20,
+          "max": 100
+        },
+        {
+          "key": "keep_warm_minutes",
+          "type": "number",
+          "label": {
+            "en": "Keep warm (minutes)",
+            "fr": "Maintien au chaud (minutes)",
+            "de": "Warmhalten (Minuten)",
+            "es": "Mantener caliente (minutos)"
+          },
+          "required": false,
+          "default": 0,
+          "min": 0,
+          "max": 30
+        }
+      ],
+      "outputs": [
+        {
+          "key": "started",
+          "type": "boolean",
+          "label": {
+            "en": "Heating started",
+            "fr": "Chauffe lancée",
+            "de": "Heizen gestartet",
+            "es": "Calentamiento iniciado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_kettle",
+      "label": {
+        "en": "Stop the kettle",
+        "fr": "Arrêter la bouilloire",
+        "de": "Wasserkocher stoppen",
+        "es": "Detener el hervidor"
+      },
+      "description": {
+        "en": "Stop the current heating cycle.",
+        "fr": "Arrête le cycle de chauffe en cours.",
+        "de": "Stoppt den laufenden Heizvorgang.",
+        "es": "Detiene el ciclo de calentamiento en curso."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Kettle",
+            "fr": "Bouilloire",
+            "de": "Wasserkocher",
+            "es": "Hervidor"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "stopped",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Kettle stopped",
+            "fr": "Bouilloire arrêtée",
+            "de": "Wasserkocher gestoppt",
+            "es": "Hervidor detenido"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "kettle_status",
+      "label": {
+        "en": "Kettles",
+        "fr": "Bouilloires",
+        "de": "Wasserkocher",
+        "es": "Hervidores"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Water temperature, status and boil or stop buttons.",
+        "fr": "Température de l'eau, état et boutons chauffer ou arrêter.",
+        "de": "Wassertemperatur, Status und Tasten zum Erhitzen oder Stoppen.",
+        "es": "Temperatura del agua, estado y botones para calentar o detener."
+      },
+      "icon": "coffee",
       "action_timeout_seconds": 15
     }
   ]
